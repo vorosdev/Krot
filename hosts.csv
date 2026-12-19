@@ -1,0 +1,3 @@
+Cliente,Servidor,OS,DNS,Puerto SSH
+Cliente Ejemplo,srv-ejemplo-01,Ubuntu 22.04,srv01.ejemplo.com,22
+Cliente Demo,web-ejemplo,Debian 12,web.ejemplo.com,2222
