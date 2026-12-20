@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import getpass
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -207,6 +209,7 @@ def main() -> int:
     parser.add_argument("-w", "--workers", type=int, default=10, help="Conexiones en paralelo (default: 10)")
     parser.add_argument("--timeout", type=float, default=60, help="Timeout total por host en segundos (default: 60)")
     parser.add_argument("--connect-timeout", type=int, default=10, help="Timeout de conexion SSH en segundos (default: 10)")
+    parser.add_argument("--sudo", action="store_true", help="Pide la contraseña y la inyecta en el script remoto")
     args = parser.parse_args()
 
     if not args.input.is_file():
@@ -225,6 +228,9 @@ def main() -> int:
     if args.workers < 1:
         print("Error: --workers debe ser mayor a 0", file=sys.stderr)
         return 1
+    if args.sudo:
+        password = getpass.getpass("Contraseña sudo: ")
+        script_bytes = b"SUDO_PASS=" + shlex.quote(password).encode() + b"\n" + script_bytes
 
     try:
         rows = read_input(args.input)
